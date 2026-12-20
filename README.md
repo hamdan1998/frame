@@ -19,6 +19,17 @@
   </p>
 
   <p>
+    <strong>English</strong> ·
+    <a href="README.ar.md">العربية</a> ·
+    <a href="README.tr.md">Türkçe</a> ·
+    <a href="README.de.md">Deutsch</a> ·
+    <a href="README.zh-CN.md">简体中文</a> ·
+    <a href="README.es.md">Español</a> ·
+    <a href="README.fr.md">Français</a> ·
+    <a href="README.ja.md">日本語</a>
+  </p>
+
+  <p>
     <a href="#installation">Install</a> ·
     <a href="#features">Features</a> ·
     <a href="#presets">Presets</a> ·
@@ -184,16 +195,16 @@ swift test -Xswiftc -plugin-path -Xswiftc /Library/Developer/CommandLineTools/us
 
 Switch languages live at any time in **Settings → General → Language**, or leave it on **System Default** to follow macOS automatically:
 
-| Language | Native Name | Code | Layout |
-| :--- | :--- | :--- | :--- |
-| English | English | `en` | LTR |
-| Arabic | العربية | `ar` | **RTL** *(logical LTR timeline)* |
-| Turkish | Türkçe | `tr` | LTR |
-| German | Deutsch | `de` | LTR |
-| Simplified Chinese | 简体中文 | `zh-Hans` | LTR |
-| Spanish | Español | `es` | LTR |
-| French | Français | `fr` | LTR |
-| Japanese | 日本語 | `ja` | LTR |
+| Language | Native Name | Code | Layout | README |
+| :--- | :--- | :--- | :--- | :--- |
+| English | English | `en` | LTR | [README.md](README.md) |
+| Arabic | العربية | `ar` | **RTL** *(logical LTR timeline)* | [README.ar.md](README.ar.md) |
+| Turkish | Türkçe | `tr` | LTR | [README.tr.md](README.tr.md) |
+| German | Deutsch | `de` | LTR | [README.de.md](README.de.md) |
+| Simplified Chinese | 简体中文 | `zh-Hans` | LTR | [README.zh-CN.md](README.zh-CN.md) |
+| Spanish | Español | `es` | LTR | [README.es.md](README.es.md) |
+| French | Français | `fr` | LTR | [README.fr.md](README.fr.md) |
+| Japanese | 日本語 | `ja` | LTR | [README.ja.md](README.ja.md) |
 
 ---
 
