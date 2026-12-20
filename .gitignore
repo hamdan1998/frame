@@ -1,0 +1,46 @@
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Build & Release Artifacts
+dist/
+*.app/
+*.dmg
+*.pkg
+*.zip
+*.sha256
+
+# Xcode (if opened in Xcode locally)
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+*.xcuserdata
+*.xcuserstate
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+DerivedData/
+
+# macOS Finder & System Metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Editor & Temporary Files
+*.swp
+*.swo
+*~
+*.tmp
+*.log
+*.part
+*.ytdl
+
+# Keep project presentation visuals tracked
+!assets/
+!assets/*.png

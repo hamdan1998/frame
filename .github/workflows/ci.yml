@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build & Test (macOS)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print toolchain info
+        run: |
+          sw_vers
+          swift --version
+
+      - name: Build (Debug)
+        run: swift build
+
+      - name: Run Swift Testing suite
+        run: swift test
+
+      - name: Build Release App Bundle & Verify Package
+        run: |
+          ./scripts/build_app.sh
+          codesign --verify --deep --strict dist/Frame.app
+          (cd dist && shasum -a 256 -c Frame-*.zip.sha256)
+          ls -lh dist/Frame.app/Contents/MacOS/Frame dist/Frame-*.zip
+
+      - name: Repository Hygiene Check
+        run: |
+          if git ls-files | grep -q '\.DS_Store$'; then
+            echo "Error: Tracked .DS_Store file detected."
+            exit 1
+          fi
+          if grep -rnE '/[U]sers/[A-Za-z0-9._-]+/' Sources/ Tests/ scripts/ README.md CONTRIBUTING.md SECURITY.md CHANGELOG.md; then
+            echo "Error: Hardcoded personal home directory path detected."
+            exit 1
+          fi
+          echo "Hygiene checks passed."
